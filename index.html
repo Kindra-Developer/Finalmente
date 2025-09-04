@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Finalmente :D</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      /*background-color: #ffcbf2;*/
+      background-image: url('img/b1.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: 'Press Start 2P', cursive;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Pantalla de carga : Vamos Agregar una imagen */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('img/b2.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      /*background-color: #1f0033;*/
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .loading-text {
+      font-size: 14px;
+      margin-bottom: 30px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .progress-bar {
+      width: 300px;
+      height: 20px;
+      border: 3px solid #ccffcc;
+      background-color: rgb(75, 119, 86);
+      position: relative;
+      border-radius: 10px;
+      /* 🔸 Redondea el borde exterior */
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #043d11;
+      width: 0%;
+      transition: width 1s linear;
+    }
+
+    /* Contenido principal */
+    .main-content {
+      display: none;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 2000px;
+    }
+
+    .card-wrapper {
+      width: 100%;
+      max-width: 800px;
+      height: 600px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s;
+    }
+
+    .card-wrapper.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border-radius: 15px;
+      padding: 40px;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .back {
+      transform: rotateY(180deg);
+      font-size: 24px;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 48px;
+      color: #ffffff;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px #000;
+    }
+
+    .subtext {
+      font-size: 12px;
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+
+    .press-start-btn,
+    .back-btn {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+      background: none;
+      border: none;
+      color: #ccc;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: color 0.3s;
+    }
+
+    .press-start-btn:hover,
+    .back-btn:hover {
+      color: #fff;
+    }
+
+    .banner,
+    .ticket {
+      background-color: #414141;
+      color: #2e2e2e;
+      padding: 10px 20px;
+      margin: 10px 0;
+      font-size: 14px;
+      width: fit-content;
+    }
+
+    .ticket {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 30%;
+    }
+
+    .ticket-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: 50%;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .ticket-image.hover {
+      opacity: 0;
+    }
+
+    .ticket:hover .ticket-image.hover {
+      opacity: 1;
+    }
+
+    .ticket:hover .ticket-image.normal {
+      opacity: 0;
+    }
+
+    .dates {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .date {
+      background-color: #ffffff;
+      color: #000;
+      padding: 10px;
+      width: 60px;
+      font-size: 16px;
+      border-radius: 10%;
+    }
+
+    .section-title {
+      margin-top: 20px;
+      font-size: 14px;
+      color: white;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 10px;
+      color: #ccc;
+    }
+
+    @media (max-width: 600px) {
+      .face {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .date {
+        width: 50px;
+        font-size: 14px;
+      }
+
+      .progress-bar {
+        width: 200px;
+      }
+    }
+
+    .text1 {
+      text-align: justify;
+      padding: 5%;
+    }
+
+    .mensaje1 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: -10px;
+    }
+
+    .mensaje1 img {
+      width: 340px;
+      /* puedes ajustar este valor según lo que necesites */
+      height: auto;
+      max-width: 90%;
+      object-fit: contain;
+    }
+
+    /*Particulas*/
+
+    .particulas-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particula {
+      position: absolute;
+      top: -10px;
+      width: 6px;
+      height: 6px;
+      background-color: rgba(144, 238, 144, 0.5);
+      /* verde claro */
+      border-radius: 50%;
+      animation: caer 10s linear infinite;
+      opacity: 0.6;
+    }
+
+    /* Animación más lenta y suave */
+    @keyframes caer {
+      0% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(100vh) translateX(-30px) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    /* Genera variación */
+    .particula:nth-child(1) {
+      left: 5%;
+      animation-delay: 0s;
+      animation-duration: 12s;
+      width: 8px;
+      height: 8px;
+    }
+
+    .particula:nth-child(2) {
+      left: 10%;
+      animation-delay: 2s;
+      animation-duration: 13s;
+      width: 5px;
+      height: 5px;
+    }
+
+    .particula:nth-child(3) {
+      left: 15%;
+      animation-delay: 1s;
+      animation-duration: 11s;
+      width: 4px;
+      height: 4px;
+    }
+
+    .particula:nth-child(4) {
+      left: 20%;
+      animation-delay: 3s;
+      animation-duration: 14s;
+      width: 6px;
+      height: 6px;
+    }
+
+    .particula:nth-child(5) {
+      left: 25%;
+      animation-delay: 0.5s;
+      animation-duration: 12s;
+      width: 5px;
+      height: 5px;
+    }
+
+    .particula:nth-child(6) {
+      left: 30%;
+      animation-delay: 2.5s;
+      animation-duration: 13s;
+      width: 7px;
+      height: 7px;
+    }
+
+    .particula:nth-child(7) {
+      left: 35%;
+      animation-delay: 1.2s;
+      animation-duration: 10s;
+      width: 6px;
+      height: 6px;
+    }
+
+    .particula:nth-child(8) {
+      left: 40%;
+      animation-delay: 2.2s;
+      animation-duration: 12s;
+      width: 5px;
+      height: 5px;
+    }
+
+    .particula:nth-child(9) {
+      left: 45%;
+      animation-delay: 3s;
+      animation-duration: 13s;
+      width: 4px;
+      height: 4px;
+    }
+
+    .particula:nth-child(10) {
+      left: 50%;
+      animation-delay: 1s;
+      animation-duration: 14s;
+      width: 8px;
+      height: 8px;
+    }
+
+    .particula:nth-child(11) {
+      left: 55%;
+      animation-delay: 0.7s;
+      animation-duration: 11s;
+      width: 8px;
+      height: 8px;
+    }
+
+    .particula:nth-child(12) {
+      left: 60%;
+      animation-delay: 2.7s;
+      animation-duration: 13s;
+      width: 5px;
+      height: 5px;
+    }
+
+    .particula:nth-child(13) {
+      left: 65%;
+      animation-delay: 3.5s;
+      animation-duration: 12s;
+      width: 4px;
+      height: 4px;
+    }
+
+    .particula:nth-child(14) {
+      left: 70%;
+      animation-delay: 1.5s;
+      animation-duration: 15s;
+      width: 6px;
+      height: 6px;
+    }
+
+    .particula:nth-child(15) {
+      left: 75%;
+      animation-delay: 0.9s;
+      animation-duration: 13s;
+      width: 5px;
+      height: 5px;
+    }
+
+    .particula:nth-child(16) {
+      left: 80%;
+      animation-delay: 1.8s;
+      animation-duration: 14s;
+      width: 8px;
+      height: 8px;
+    }
+
+    .particula:nth-child(17) {
+      left: 85%;
+      animation-delay: 2.1s;
+      animation-duration: 12s;
+      width: 5px;
+      height: 5px;
+    }
+
+    .particula:nth-child(18) {
+      left: 90%;
+      animation-delay: 0.6s;
+      animation-duration: 15s;
+      width: 8px;
+      height: 8px;
+    }
+
+    .particula:nth-child(19) {
+      left: 95%;
+      animation-delay: 3.3s;
+      animation-duration: 11s;
+      width: 7px;
+      height: 7px;
+    }
+
+    .particula:nth-child(20) {
+      left: 98%;
+      animation-delay: 2.9s;
+      animation-duration: 13s;
+      width: 5px;
+      height: 5px;
+    }
+
+    .particula:nth-child(21) {
+      left: 50%;
+      animation-delay: 1s;
+      animation-duration: 14s;
+    }
+
+    .particula:nth-child(22) {
+      left: 55%;
+      animation-delay: 0.7s;
+      animation-duration: 11s;
+    }
+
+    .particula:nth-child(23) {
+      left: 60%;
+      animation-delay: 2.7s;
+      animation-duration: 13s;
+    }
+
+    .particula:nth-child(24) {
+      left: 65%;
+      animation-delay: 3.5s;
+      animation-duration: 12s;
+    }
+
+    .particula:nth-child(25) {
+      left: 70%;
+      animation-delay: 1.5s;
+      animation-duration: 15s;
+    }
+
+    .particula:nth-child(26) {
+      left: 75%;
+      animation-delay: 0.9s;
+      animation-duration: 13s;
+    }
+
+    .particula:nth-child(27) {
+      left: 5%;
+      animation-delay: 0s;
+      animation-duration: 12s;
+    }
+
+    .particula:nth-child(28) {
+      left: 10%;
+      animation-delay: 2s;
+      animation-duration: 13s;
+    }
+
+    .particula:nth-child(29) {
+      left: 15%;
+      animation-delay: 1s;
+      animation-duration: 11s;
+    }
+
+    .particula:nth-child(30) {
+      left: 20%;
+      animation-delay: 3s;
+      animation-duration: 14s;
+    }
+
+    /* puedes seguir así hasta la 30 */
+
+    /* Particulas segundo modulo*/
+
+    .wind-particles-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .wind-particle {
+      position: absolute;
+      background-color: rgba(255, 255, 255, 0.4);
+      /* Blanco semi transparente */
+      border-radius: 50%;
+      pointer-events: none;
+      animation-name: windFloat;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      opacity: 0.6;
+      filter: blur(1px);
+    }
+
+    @keyframes windFloat {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translate(var(--wind-x), var(--wind-y)) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+
+
+    /* Efecto de Mouse */
+    .floating-particles-container {
+      position: fixed;
+      /* o absolute si prefieres */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .particle {
+      position: absolute;
+      background-color: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      animation: clickFloatDown linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes clickFloatDown {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translate(var(--drift-x), var(--drift-y)) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    .click-particle {
+      position: absolute;
+      background-color: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      animation: clickFloatDown linear forwards;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Musica */
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 9999;
+      font-size: 24px;
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .music-toggle:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+
+    /*Compatibilidad*/
+    @media (max-width: 768px) {
+      .card-wrapper {
+        max-width: 95%;
+        height: 500px;
+      }
+
+      .face {
+        padding: 20px;
+        font-size: 10px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .subtext {
+        font-size: 10px;
+      }
+
+      .press-start-btn,
+      .back-btn {
+        font-size: 10px;
+      }
+
+      .ticket {
+        width: 60px;
+        height: 60px;
+      }
+
+      .ticket-image {
+        width: 60px;
+        height: 60px;
+      }
+
+      .date {
+        width: 40px;
+        font-size: 12px;
+        padding: 8px;
+      }
+
+      .progress-bar {
+        width: 200px;
+        height: 15px;
+      }
+
+      .mensaje1 img {
+        width: 90%;
+        max-width: 250px;
+      }
+
+      .music-toggle {
+        font-size: 20px;
+        padding: 8px;
+      }
+
+      .text1 {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 22px;
+      }
+
+      .card-wrapper {
+        height: 450px;
+      }
+
+      .face {
+        font-size: 9px;
+      }
+
+      .progress-bar {
+        width: 150px;
+        height: 12px;
+      }
+
+      .ticket {
+        width: 50px;
+        height: 50px;
+      }
+
+      .ticket-image {
+        width: 50px;
+        height: 50px;
+      }
+
+      .music-toggle {
+        font-size: 18px;
+        padding: 6px;
+      }
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    .main-content {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .press-start-btn,
+    .back-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <body>
+    <!-- Botón de música y reproductor (MUEVE ESTO AQUÍ) -->
+    <button id="musicToggleBtn" class="music-toggle" aria-label="Alternar música">🔊</button>
+
+    <audio id="backgroundMusic" loop>
+      <source src="audio/Hollow Knight OST - Greenpath.mp3" type="audio/mp3">
+      Tu navegador no soporta audio HTML5.
+    </audio>
+
+
+    <!-- Pantalla de carga -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loading-text">It will be enabled soon . . .</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="particulas-container">
+        <!-- 30 partículas -->
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+        <div class="particula"></div>
+      </div>
+    </div>
+
+    <!-- Efecto de Mouse -->
+    <div class="floating-particles-container" id="particlesContainer"></div>
+
+    <!-- Contenido del sitio -->
+
+
+
+
+    <div class="main-content" id="mainContent">
+      <div class="card-wrapper" id="card">
+        <!-- FRONT -->
+        <div class="face front">
+          <br>
+          <div class="subtext"> A small gesture to thank you for your </div>
+          <div class="subtext"> patience and tireless efforts.</div>
+          <br>
+          <h1> Hollow Knight Silksong </h1>
+          <button class="press-start-btn" onclick="flipCard()">PRESS HERE</button>
+          <div class="ticket">
+            <img src="img/hornet1.png" alt="Entrada libre" class="ticket-image normal" />
+            <img src="img/hornet2.png" alt="Entrada hover" class="ticket-image hover" />
+          </div>
+          <div class="section-title">SEP, 2025</div>
+          <div class="dates">
+            <div class="date" id="hours">00</div>
+            <div class="date" id="minutes">00</div>
+            <div class="date" id="seconds">00</div>
+          </div>
+          <div class="section-title">PATITO</div>
+          <div class="footer">
+            <P>YOU ARE THE BEST DUO IN THE WORLD, THANK YOU FOR SHARING <br /></P>
+            <br>
+            <P>YOUR TIME AND PATIENCE WITH ME. <br></P>
+          </div>
+        </div>
+
+        <!-- BACK -->
+        <div class="face back">
+          <br>
+          <br>
+          <p class="text1">
+            Patito, ¡por fin llegó el día! Espero que disfrutes muchísimo este juego
+            y que la pases increíble. Te lo mereces porque eres la mejor (aunque no
+            exageremos tanto, jsjsjs). Te quiero mucho, divertite y cuidate.
+          </p>
+          <br>
+          <button class="back-btn" onclick="flipCard()">BACK</button>
+          <div class="mensaje1">
+            <img src="img/hornet3.png" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Actualiza la hora en tiempo real en los cuadros
+      function updateTime() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, "0");
+        const m = String(now.getMinutes()).padStart(2, "0");
+        const s = String(now.getSeconds()).padStart(2, "0");
+        document.getElementById("hours").textContent = h;
+        document.getElementById("minutes").textContent = m;
+        document.getElementById("seconds").textContent = s;
+      }
+
+      setInterval(updateTime, 1000);
+      updateTime();
+
+      // Gira la tarjeta
+      function flipCard() {
+        document.getElementById("card").classList.toggle("flipped");
+      }
+
+      // Desbloqueo a las 13:45 (hora de Chile)
+      function checkUnlockTime() {
+        const chileanTime = new Date().toLocaleString("en-US", { timeZone: "America/Santiago" });
+        const now = new Date(chileanTime);
+
+        const targetHour = 14;
+        const targetMinute = 0;
+
+        const currentHour = now.getHours();
+        const currentMinute = now.getMinutes();
+        const currentSecond = now.getSeconds();
+
+        const totalCurrentSeconds = currentHour * 3600 + currentMinute * 60 + currentSecond;
+        const totalTargetSeconds = targetHour * 3600 + targetMinute * 60;
+
+        const progress = (totalCurrentSeconds / totalTargetSeconds) * 100;
+        const clamped = Math.min(progress, 100);
+        document.getElementById("progressFill").style.width = clamped + "%";
+
+        if (totalCurrentSeconds >= totalTargetSeconds) {
+          document.getElementById("loadingScreen").style.display = "none";
+          document.getElementById("mainContent").style.display = "flex";
+        }
+      }
+
+      // Llamar cada segundo
+      setInterval(checkUnlockTime, 1000);
+      checkUnlockTime();
+    </script>
+
+
+    <!-- Efecto Mouse-->
+    <script>
+      const container = document.getElementById("particlesContainer");
+
+      // Función para crear una sola partícula en una posición dada
+      function createParticleAt(x, y) {
+        const particle = document.createElement("div");
+        particle.classList.add("click-particle"); // CAMBIADO
+
+        const size = Math.random() * 3 + 2; // Tamaño entre 2 y 5 px
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+
+        // Posición inicial en la ubicación del clic
+        particle.style.left = `${x - size / 2}px`;
+        particle.style.top = `${y - size / 2}px`;
+
+        // Movimiento aleatorio
+        const driftX = (Math.random() - 0.5) * 100; // entre -50px y +50px
+        const driftY = 100 + Math.random() * 100;   // entre 100px y 200px hacia abajo
+        particle.style.setProperty("--drift-x", `${driftX}px`);
+        particle.style.setProperty("--drift-y", `${driftY}px`);
+
+        const duration = Math.random() * 1 + 1.5; // entre 1.5s y 2.5s
+        particle.style.animationDuration = `${duration}s`;
+
+        container.appendChild(particle);
+
+        // Elimina después de la animación
+        setTimeout(() => {
+          particle.remove();
+        }, duration * 1000);
+      }
+
+      // Evento de clic en el documento
+      document.addEventListener("click", (event) => {
+        const amount = Math.floor(Math.random() * 3) + 3; // 3 a 5 partículas
+        for (let i = 0; i < amount; i++) {
+          createParticleAt(event.clientX, event.clientY);
+        }
+      });
+    </script>
+
+    <div class="wind-particles-container" id="windContainer"></div>
+
+    <script>
+      const windContainer = document.getElementById("windContainer");
+
+      function createWindParticle() {
+        const particle = document.createElement("div");
+        particle.classList.add("wind-particle");
+
+        const size = Math.random() * 3 + 1; // 1px a 4px
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+
+        const startX = Math.random() * window.innerWidth;
+        const startY = Math.random() * window.innerHeight;
+        particle.style.left = `${startX}px`;
+        particle.style.top = `${startY}px`;
+
+        // Movimiento hacia arriba-izquierda (como tus flechas)
+        const windX = -(50 + Math.random() * 100);  // entre -50px y -150px
+        const windY = -(30 + Math.random() * 80);   // entre -30px y -110px
+        particle.style.setProperty('--wind-x', `${windX}px`);
+        particle.style.setProperty('--wind-y', `${windY}px`);
+
+        const duration = 4 + Math.random() * 4; // entre 4s y 8s
+        particle.style.animationDuration = `${duration}s`;
+
+        windContainer.appendChild(particle);
+
+        setTimeout(() => {
+          particle.remove();
+        }, duration * 1000);
+      }
+
+      // Genera partículas de viento continuamente
+      setInterval(createWindParticle, 150); // cada 150ms
+    </script>
+
+    <script>
+      const music = document.getElementById("backgroundMusic");
+      music.volume = 0.4; // 🔉 Volumen al 20%
+
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+
+      let isPlaying = false;
+
+      function toggleMusic() {
+        if (isPlaying) {
+          music.pause();
+          musicToggleBtn.textContent = "🔇";
+        } else {
+          music.play();
+          musicToggleBtn.textContent = "🔊";
+        }
+        isPlaying = !isPlaying;
+      }
+
+      musicToggleBtn.addEventListener("click", toggleMusic);
+
+      document.addEventListener("click", () => {
+        if (!isPlaying) {
+          music.play().then(() => {
+            isPlaying = true;
+            musicToggleBtn.textContent = "🔊";
+          }).catch(() => { });
+        }
+      }, { once: true });
+    </script>
+
+
+
+  </body>
+
+</html>
